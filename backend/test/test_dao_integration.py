@@ -13,11 +13,8 @@ pytestmark = pytest.mark.integration
 
 @pytest.fixture
 def mongo_url(monkeypatch):
-    """Use the test MongoDB instance, not production data."""
-    url = os.getenv(
-        "TEST_MONGO_URL",
-        "mongodb://root:root@localhost:27017/?authSource=admin",
-    )
+    """Use a separate MongoDB instance for integration testing."""
+    url = os.environ["TEST_MONGO_URL"]
     monkeypatch.setenv("MONGO_URL", url)
     return url
 
