@@ -79,6 +79,24 @@ def test_get_user_by_email_rejects_email_without_domain_host(controller, dao):
     dao.find.assert_not_called()
 
 
+def test_get_user_by_email_rejects_email_without_local_part(controller, dao):
+    dao.find.return_value = [{"email": "@example.com"}]
+
+    with pytest.raises(ValueError):
+        controller.get_user_by_email("@example.com")
+
+    dao.find.assert_not_called()
+
+
+def test_get_user_by_email_rejects_email_without_domain(controller, dao):
+    dao.find.return_value = [{"email": "anna@"}]
+
+    with pytest.raises(ValueError):
+        controller.get_user_by_email("anna@")
+
+    dao.find.assert_not_called()
+
+
 def test_get_user_by_email_forwards_database_failure(controller, dao):
     dao.find.side_effect = RuntimeError("database unavailable")
 
